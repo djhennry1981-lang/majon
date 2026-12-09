@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>台灣麻將 16 張</title>
+<meta name="claude:search" content="可在瀏覽器遊玩的台灣十六張麻將單機遊戲。四位Q版大頭貼角色圍坐一張麻將桌，玩家可選擇角色與場景（茶館、夜市、廟口），麻將牌以實體牌樣式繪製，支援吃、碰、胡、自摸與補花，並以台數計分。也可稱為台灣麻將、十六張麻將。">
+<style>
+:root{--pn:#fffdf8;--fg:#222;--bd:#d8cdb8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pn:#2a2823;--fg:#eee;--bd:#4a463d;color-scheme:dark}}
+:root[data-theme="dark"]{--pn:#2a2823;--fg:#eee;--bd:#4a463d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:#222;color:#fff;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+#bg{position:fixed;inset:0;z-index:-1}#bg svg{width:100%;height:100%;display:block}
+#app{max-width:820px;margin:0 auto;padding:8px}
+h1{text-align:center;margin:8px 0;text-shadow:0 2px 6px #000}
+.pn{background:var(--pn);color:var(--fg);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--pn);color:var(--fg);border-radius:8px;padding:6px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.ch{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px}
+.ch small{opacity:.7;font-size:12px}.ava{width:72px;height:72px;border-radius:50%;overflow:hidden;background:#fff4;display:block}.ava svg{width:100%;height:100%}
+.on{outline:3px solid #d4380d;background:#fff1e0;color:#222}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.go{background:#d4380d;color:#fff;font-size:18px;padding:10px 28px;margin-top:12px;border:0}
+.note{font-size:12px;opacity:.7}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:14px;background:#000a;color:#fff;border:0}
+.rim{padding:12px;border-radius:26px;background:linear-gradient(135deg,#9a6a35,#5a3414 50%,#80512a);box-shadow:0 20px 40px #000a}
+.tbl{border-radius:16px;padding:8px;background:radial-gradient(ellipse at center,#2f9463,#14543a 78%);box-shadow:inset 0 0 40px #000b;display:grid;grid-template-columns:72px 1fr 72px;gap:6px;color:#fff}
+.seat{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;text-align:center;min-width:0}
+.s2{grid-column:1/4}.s3{grid-column:1;grid-row:2}.s1{grid-column:3;grid-row:2}.cn{grid-column:2;grid-row:2}.s0{grid-column:1/4}
+.av{position:relative;width:58px;height:58px;border-radius:50%;background:#fff5;border:3px solid #fff7;flex:none}
+.av svg{width:100%;height:100%;border-radius:50%;display:block}
+.tn{border-color:#ffd54f;box-shadow:0 0 14px 3px #ffd54f}
+.dl{position:absolute;right:-6px;bottom:-4px;background:#d4380d;color:#fff;border-radius:50%;width:20px;height:20px;line-height:20px;font-size:12px}
+.mgs{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.mg{display:inline-flex;gap:1px}
+.bks{display:flex;gap:1px}.bks.h{flex-wrap:wrap;justify-content:center}.bks.v{flex-direction:column}
+.bk{display:inline-block;background:linear-gradient(#45b585,#1f7a4d);border:1px solid #0d3d27;border-radius:2px}
+.bk.t{width:13px;height:20px}.bk.s{width:20px;height:12px}
+.cn{display:flex;flex-direction:column;gap:4px;min-height:200px;justify-content:space-between}
+.mid{display:flex;gap:4px;align-items:stretch}.mid .pool{flex:1}
+.pool{display:flex;flex-wrap:wrap;gap:1px;justify-content:center;align-content:flex-start;min-height:30px}
+.info{width:54px;display:flex;align-items:center;justify-content:center;font-size:11px;text-align:center;background:#0004;border-radius:8px;padding:4px}
+.tt{display:inline-block;width:var(--w,clamp(20px,calc((100vw - 56px)/17),44px));line-height:0;flex:none}
+.tt svg{width:100%;height:auto;filter:drop-shadow(0 1px 1px #0008)}
+.hand .tt{cursor:pointer;transition:transform .1s}.hand .tt:hover{transform:translateY(-8px)}
+.gap{margin-left:10px}
+.me{display:flex;align-items:center;gap:8px;width:100%;justify-content:center}
+.rack{width:100%;background:linear-gradient(#80512a,#4a2a10);border-radius:8px;padding:6px 4px 4px;display:flex;flex-wrap:wrap;justify-content:center;gap:1px;box-shadow:0 3px 6px #0008}
+.acts{display:flex;gap:8px;justify-content:center;min-height:44px;margin:8px 0}
+.hi{background:#d4380d;color:#fff;font-size:18px;padding:8px 22px;border:0}
+.ov{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:9;padding:16px}
+.ov .pn{max-width:420px;width:100%;max-height:90vh;overflow:auto}
+</style></head>
+<body><div id="bg"></div><div id="app"></div>
+<script>
+const NUM='一二三四五六七八九',HON='東南西北中發白',FL='春夏秋冬梅蘭菊竹',FS='Noto Serif TC,DFKai-SB,KaiTi,STKaiti,serif';
+const C=[['鐵票里長伯','這個我來處理！'],['政論名嘴','我早就說過了！'],['網紅市長','家人們，胡啦！'],['資深立委','按照程序來。'],['環保部長','減碳從打牌開始。'],['新科議員','質詢開始！'],['競選總幹事','衝啊，拚場子！'],['老縣長','當年我也這樣打。']];
+const AV=[{s:'#f2cfae',h:'#e4e4e4',st:'bald',a:'mus',c:'#8a3b2a'},{s:'#f5d5b8',h:'#222',st:'short',a:'gla',c:'#2c3e63'},{s:'#f7d9c0',h:'#d9822b',st:'short',a:'sun',c:'#e0457b'},{s:'#efc9a5',h:'#9a9a9a',st:'short',a:'gla',c:'#1f4e79'},{s:'#f7dcc6',h:'#2b2b2b',st:'bob',a:'leaf',c:'#2e7d4f'},{s:'#f6d6bd',h:'#4a2a1a',st:'pony',a:'',c:'#5b3b8c'},{s:'#e9be98',h:'#222',st:'short',a:'band',c:'#c62828'},{s:'#f0cfb0',h:'#eee',st:'bald',a:'mus hat',c:'#4e342e'}];
+const SC=['茶館 🍵','夜市 🏮','廟口 ⛩️'];
+let sel=0,sc=0,pl=[],score=[1000,1000,1000,1000],dealer=0,hands,melds,fl,dis,wall=[],turn=0,state='',act=[],msg='',res=null,lastWin=0;
+const $=id=>document.getElementById(id);
+const cnt=h=>{const c=Array(34).fill(0);h.forEach(t=>c[t]++);return c};
+/* ---- Q版大頭貼 ---- */
+function av(i){const a=AV[i],ac=k=>a.a.includes(k);
+ let h=`<path d="M6 100Q8 72 50 70Q92 72 94 100Z" fill="${a.c}"/><path d="M41 70L50 84L59 70Z" fill="#fff"/>`;
+ if(a.st=='bob')h+=`<path d="M14 52Q10 6 50 8Q90 6 86 52L90 80Q72 74 70 60L30 60Q28 74 10 80Z" fill="${a.h}"/>`;
+ h+=`<circle cx="50" cy="47" r="34" fill="${a.s}"/><circle cx="16" cy="52" r="6" fill="${a.s}"/><circle cx="84" cy="52" r="6" fill="${a.s}"/>`;
+ if(a.st=='bald')h+=`<ellipse cx="19" cy="38" rx="6" ry="11" fill="${a.h}"/><ellipse cx="81" cy="38" rx="6" ry="11" fill="${a.h}"/>`;
+ else if(a.st=='bob')h+=`<path d="M16 46Q18 16 50 15Q82 16 84 46Q70 28 50 30Q30 28 16 46Z" fill="${a.h}"/>`;
+ else h+=`<path d="M15 46Q12 8 50 10Q88 8 85 46Q72 24 50 26Q34 26 15 46Z" fill="${a.h}"/>`;
+ if(a.st=='pony')h+=`<ellipse cx="90" cy="40" rx="7" ry="14" fill="${a.h}"/>`;
+ h+=`<ellipse cx="36" cy="53" rx="5" ry="6.5" fill="#222"/><ellipse cx="64" cy="53" rx="5" ry="6.5" fill="#222"/><circle cx="38" cy="50.5" r="2" fill="#fff"/><circle cx="66" cy="50.5" r="2" fill="#fff"/><circle cx="27" cy="64" r="4.5" fill="#f59a9a" opacity=".6"/><circle cx="73" cy="64" r="4.5" fill="#f59a9a" opacity=".6"/><path d="M42 68Q50 76 58 68" stroke="#7a2e2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+ if(ac('mus'))h+=`<path d="M33 63Q50 57 67 63Q58 70 50 65Q42 70 33 63Z" fill="#f4f4f4" stroke="#bbb" stroke-width=".8"/>`;
+ if(ac('gla'))h+=`<circle cx="36" cy="53" r="10" fill="#fff" fill-opacity=".25" stroke="#222" stroke-width="2"/><circle cx="64" cy="53" r="10" fill="#fff" fill-opacity=".25" stroke="#222" stroke-width="2"/><path d="M46 53H54" stroke="#222" stroke-width="2"/>`;
+ if(ac('sun'))h+=`<rect x="27" y="14" width="19" height="9" rx="4" fill="#111"/><rect x="54" y="14" width="19" height="9" rx="4" fill="#111"/>`;
+ if(ac('leaf'))h+=`<ellipse cx="72" cy="17" rx="10" ry="5" fill="#43a047" transform="rotate(-30 72 17)"/>`;
+ if(ac('band'))h+=`<path d="M16 30Q50 16 84 30L84 38Q50 24 16 38Z" fill="#fff"/><circle cx="50" cy="26" r="4" fill="#c62828"/>`;
+ if(ac('hat'))h+=`<ellipse cx="50" cy="24" rx="40" ry="8" fill="#5d4037"/><path d="M27 24Q27 0 50 0Q73 0 73 24Z" fill="#6d4c41"/><rect x="27" y="15" width="46" height="6" fill="#222"/>`;
+ return `<svg viewBox="0 -4 100 104">${h}</svg>`}
+/* ---- 實體麻將牌 ---- */
+const DP={1:[[20,28]],2:[[20,15],[20,41]],3:[[10,10],[20,28],[30,46]],4:[[11,16],[29,16],[11,40],[29,40]],5:[[11,16],[29,16],[20,28],[11,40],[29,40]],6:[[11,13],[29,13],[11,28],[29,28],[11,43],[29,43]],7:[[8,9],[20,14],[32,19],[11,35],[29,35],[11,47],[29,47]],8:[[11,9],[29,9],[11,22],[29,22],[11,35],[29,35],[11,48],[29,48]],9:[[10,11],[20,11],[30,11],[10,28],[20,28],[30,28],[10,45],[20,45],[30,45]]};
+const BP={2:[[20,14],[20,42]],3:[[20,13],[11,41],[29,41]],4:[[11,14],[29,14],[11,42],[29,42]],5:[[11,14],[29,14],[20,28],[11,42],[29,42]],6:[[10,14],[20,14],[30,14],[10,42],[20,42],[30,42]],7:[[20,11],[10,31],[20,31],[30,31],[10,47],[20,47],[30,47]],8:[[8,14],[16,14],[24,14],[32,14],[8,42],[16,42],[24,42],[32,42]],9:DP[9]};
+const R='#c0201a',G='#1b7a34',B='#1a56b0',tx=(x,y,s,c,ch)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="900" text-anchor="middle" fill="${c}" font-family="${FS}">${ch}</text>`;
+const TC={};
+function tsvg(i){if(TC[i])return TC[i];let f='';
+ if(i<9)f=tx(20,21,19,'#222',NUM[i])+tx(20,48,28,R,'萬');
+ else if(i<18){const n=i-8,r=n==1?11:n<=3?7:n<=5?6.5:n==6?5.5:n<=8?5:4.8;
+  f=DP[n].map(([x,y],k)=>{const c=n==1||(n==5&&k==2)?R:[G,R,B][k%3];return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r*.62}" fill="#fffdf4"/><circle cx="${x}" cy="${y}" r="${r*.34}" fill="${c}"/>`}).join('')+(n==1?`<circle cx="20" cy="28" r="15" fill="none" stroke="${G}" stroke-width="2"/>`:'')}
+ else if(i<27){const n=i-17;
+  if(n==1)f=`<ellipse cx="20" cy="33" rx="9" ry="13" fill="${G}"/><circle cx="20" cy="15" r="6" fill="${G}"/><path d="M12 30Q20 44 28 30Q20 24 12 30Z" fill="${R}"/><path d="M25 14L33 16L25 18Z" fill="#f90"/><circle cx="22" cy="14" r="1.3" fill="#fff"/><path d="M16 45L12 54M24 45L28 54" stroke="${B}" stroke-width="2"/>`;
+  else{const h=n==9||n==7?13:n==8?20:22,w=n==8?3.5:5;f=BP[n].map(([x,y],k)=>{const c=(n==5&&k==2)||(n==7&&k==0)?R:n==9?[G,R,B][k/3|0]:G;return `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="1.8" fill="${c}"/><path d="M${x-w/2} ${y}H${x+w/2}" stroke="#fffdf4" stroke-width="1.2"/>`}).join('')}}
+ else if(i<31)f=tx(20,42,38,'#222',HON[i-27]);
+ else if(i==31)f=tx(20,43,40,R,'中');
+ else if(i==32)f=tx(20,43,40,G,'發');
+ else if(i==33)f=`<rect x="8" y="8" width="24" height="40" rx="2" fill="none" stroke="${B}" stroke-width="3"/><rect x="12" y="12" width="16" height="32" rx="1" fill="none" stroke="${B}" stroke-width="1"/>`;
+ else f=`<circle cx="20" cy="20" r="9" fill="#e91e8c" opacity=".85"/><circle cx="20" cy="20" r="3.5" fill="#ffd54f"/>`+tx(20,48,22,'#b0207a',FL[i-34]);
+ return TC[i]=`<svg viewBox="0 0 40 62"><rect y="1" width="40" height="61" rx="5" fill="#1f7a4d"/><rect x=".5" y=".5" width="39" height="56" rx="5" fill="#fffdf4" stroke="#b9b09a"/>${f}</svg>`}
+const T=(i,w,k)=>`<span class="tt${k!==undefined&&k==hands[0].length-1&&state=='discard'?' gap':''}" ${w?`style="--w:${w}px"`:''} ${k!==undefined?`onclick="hum(${k})"`:''}>${tsvg(i)}</span>`;
+/* ---- 場景 ---- */
+function bg(n){const L=(a,f)=>Array.from({length:a},(_,i)=>f(i)).join('');let s='';
+ if(n==0)s=`<rect width="800" height="600" fill="#4a2f1b"/>${L(16,i=>`<rect x="${i*50}" width="48" height="430" fill="${i%2?'#523420':'#472d1a'}"/>`)}<rect x="520" y="50" width="220" height="210" fill="#ffe2a0"/>${L(5,i=>`<rect x="${520+i*55-1}" y="50" width="3" height="210" fill="#4a2f1b"/>`)}${L(4,i=>`<rect x="520" y="${50+i*70-1}" width="220" height="3" fill="#4a2f1b"/>`)}<circle cx="140" cy="90" r="70" fill="#ffb347" opacity=".25"/><circle cx="140" cy="90" r="26" fill="#c62828"/><circle cx="360" cy="70" r="22" fill="#c62828"/><rect y="430" width="800" height="170" fill="#2e1c0f"/>`;
+ else if(n==1)s=`<rect width="800" height="600" fill="#0c1230"/><rect y="380" width="800" height="220" fill="#1a1a22"/>${L(5,i=>`<path d="M${i*170-20} 150L${i*170+130} 150L${i*170+150} 230L${i*170-40} 230Z" fill="${['#e53935','#fdd835','#43a047','#1e88e5','#fb8c00'][i]}" opacity=".85"/>`)}${L(30,i=>`<circle cx="${i*28}" cy="${70+Math.sin(i)*12}" r="18" fill="#ffd54f" opacity=".25"/><circle cx="${i*28}" cy="${70+Math.sin(i)*12}" r="6" fill="#fff3b0"/>`)}<rect x="60" y="260" width="140" height="40" fill="#ff1744" opacity=".7"/><rect x="560" y="270" width="160" height="40" fill="#00e5ff" opacity=".6"/>`;
+ else s=`<rect width="800" height="600" fill="#3a1010"/><rect y="400" width="800" height="200" fill="#7d7468"/>${L(4,i=>`<rect x="${40+i*210}" y="40" width="70" height="380" fill="#a41e1e"/><rect x="${36+i*210}" y="40" width="78" height="14" fill="#d4a017"/>`)}<path d="M0 60Q400 -20 800 60L800 0L0 0Z" fill="#b8860b"/><circle cx="260" cy="150" r="30" fill="#e53935"/><circle cx="470" cy="150" r="30" fill="#e53935"/>${L(30,i=>`<rect x="${i*30}" y="400" width="28" height="200" fill="#000" opacity="${i%2?.05:.12}"/>`)}`;
+ return `<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="v"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></radialGradient></defs>${s}<rect width="800" height="600" fill="url(#v)"/></svg>`}
+/* ---- 規則 ---- */
+function sets(c,i){while(i<34&&!c[i])i++;if(i>=34)return true;
+ if(c[i]>=3){c[i]-=3;const r=sets(c,i);c[i]+=3;if(r)return true}
+ if(i<27&&i%9<7&&c[i+1]&&c[i+2]){c[i]--;c[i+1]--;c[i+2]--;const r=sets(c,i);c[i]++;c[i+1]++;c[i+2]++;if(r)return true}
+ return false}
+const win=c=>{for(let p=0;p<34;p++)if(c[p]>=2){c[p]-=2;const r=sets(c,0);c[p]+=2;if(r)return true}return false};
+function menu(){res=null;$('bg').innerHTML=bg(sc);
+ $('app').innerHTML=`<h1>🀄 台灣麻將 16 張</h1><div class="pn"><h3>選擇你的角色</h3><div class="grid">${C.map((c,i)=>`<button class="ch ${i==sel?'on':''}" onclick="sel=${i};menu()"><span class="ava">${av(i)}</span><b>${c[0]}</b><small>${c[1]}</small></button>`).join('')}</div><h3>選擇場景</h3><div class="row">${SC.map((s,i)=>`<button class="${i==sc?'on':''}" onclick="sc=${i};menu()">${s}</button>`).join('')}</div><button class="go" onclick="go()">開始遊戲</button><p class="note">規則：16 張、補花、可吃碰胡與自摸、無槓，依台數計分。對手由電腦隨機擔任。角色皆為虛構的政壇風格人物，與真實人物無關。</p></div>`}
+function go(){const o=C.map((_,i)=>i).filter(i=>i!=sel).sort(()=>Math.random()-.5);pl=[sel,o[0],o[1],o[2]];score=[1000,1000,1000,1000];dealer=0;newRound()}
+function newRound(){res=null;act=[];msg='';wall=[];$('bg').innerHTML=bg(sc);
+ for(let i=0;i<34;i++)for(let k=0;k<4;k++)wall.push(i);for(let i=34;i<42;i++)wall.push(i);
+ wall.sort(()=>Math.random()-.5);hands=[[],[],[],[]];melds=[[],[],[],[]];fl=[[],[],[],[]];dis=[[],[],[],[]];
+ for(let p=0;p<4;p++)for(let k=0;k<16;k++)hands[p].push(wall.pop());
+ for(let p=0;p<4;p++){while(hands[p].some(x=>x>33)){const f=hands[p].find(x=>x>33);hands[p].splice(hands[p].indexOf(f),1);fl[p].push(f);hands[p].push(wall.shift())}hands[p].sort((a,b)=>a-b)}
+ turn=dealer;state='wait';render();setTimeout(()=>draw(dealer),600)}
+function shout(p,t){msg=`${C[pl[p]][0]}：${t}`}
+function draw(p){if(wall.length<=14)return done(-1);
+ let t=wall.pop();while(t>33){fl[p].push(t);if(!wall.length)return done(-1);t=wall.shift()}
+ hands[p].push(t);turn=p;state='discard';
+ if(win(cnt(hands[p]))){if(p==0){act=[['自摸 🎉',()=>{act=[];done(0,null,0)}]];render();return}render();return setTimeout(()=>done(p,null,p),700)}
+ render();if(p)setTimeout(()=>discard(p,pick(p)),800)}
+function pick(p){const c=cnt(hands[p]);let b=99,bt=hands[p][0];
+ for(const t of hands[p]){let v=c[t]*5;if(t<27){const r=t%9;if(r>0&&c[t-1])v+=2;if(r<8&&c[t+1])v+=2;if(r>1&&c[t-2])v+=1;if(r<7&&c[t+2])v+=1;if(r>0&&r<8)v+=.5}else if(c[t]==1)v-=1;v+=Math.random()*.5;if(v<b){b=v;bt=t}}return bt}
+function hum(k){if(state!='discard'||turn!=0)return;act=[];discard(0,hands[0][k])}
+function discard(p,t){hands[p].splice(hands[p].indexOf(t),1);dis[p].push(t);hands[p].sort((a,b)=>a-b);state='wait';render();setTimeout(()=>react(p,t),350)}
+function ask(o,pass){act=o.map(([l,f])=>[l,()=>{act=[];f()}]);if(pass)act.push(['過',()=>{act=[];pass()}]);if(state!='discard')state='ask';render()}
+function react(p,t){const o=[1,2,3].map(k=>(p+k)%4);
+ for(const q of o){const c=cnt(hands[q]);c[t]++;if(win(c)){if(q==0)return ask([['胡 🎉',()=>done(0,t,p)]],()=>pg(p,t,o));return done(q,t,p)}}
+ pg(p,t,o)}
+function chows(t){if(t>26)return[];const r=t%9,c=cnt(hands[0]),o=[];
+ for(const[a,b]of[[-2,-1],[-1,1],[1,2]])if(r+a>=0&&r+b<=8&&c[t+a]&&c[t+b])o.push([t+a,t+b]);return o}
+function chowBtn(x,t,p){const m=[x[0],x[1],t].sort((a,b)=>a-b);
+ return['吃 '+m.map(i=>lab(i)).join(''),()=>{x.forEach(i=>hands[0].splice(hands[0].indexOf(i),1));dis[p].pop();melds[0].push(m);shout(0,C[pl[0]][1]);turn=0;state='discard';render()}]}
+const lab=i=>i<27?NUM[i%9]+'萬筒條'[i/9|0]:HON[i-27];
+function aiPong(q,t){const s=27+(q-dealer+4)%4;return t>=31||t==s||t==27||Math.random()<.35}
+function pong(q,t,p){for(let k=0;k<2;k++)hands[q].splice(hands[q].indexOf(t),1);dis[p].pop();melds[q].push([t,t,t]);shout(q,'碰！');turn=q;state='discard';act=[];render();
+ if(q)setTimeout(()=>discard(q,pick(q)),800)}
+function nx(p){turn=(p+1)%4;state='wait';render();setTimeout(()=>draw(turn),300)}
+function pg(p,t,o){
+ for(const q of o)if(cnt(hands[q])[t]>=2){
+  if(q==0){const op=[['碰',()=>pong(0,t,p)]];if(p==3)chows(t).forEach(x=>op.push(chowBtn(x,t,p)));return ask(op,()=>nx(p))}
+  if(aiPong(q,t))return pong(q,t,p)}
+ if(p==3){const ch=chows(t);if(ch.length)return ask(ch.map(x=>chowBtn(x,t,p)),()=>nx(p))}
+ nx(p)}
+function calc(q,zimo){const c=cnt(hands[q]),d=[],seat=(q-dealer+4)%4;
+ melds[q].forEach(m=>{if(m[0]==m[1])c[m[0]]+=3});
+ if(q==dealer)d.push('莊家');if(zimo)d.push('自摸');if(!melds[q].length)d.push('門清');
+ for(let i=31;i<34;i++)if(c[i]>=3)d.push(HON[i-27]+'刻');
+ if(c[27+seat]>=3)d.push('門風');if(c[27]>=3)d.push('圈風');
+ fl[q].forEach(f=>{if((f-34)%4==seat)d.push('正花')});
+ return d}
+function done(q,t,from){state='over';let h='';
+ if(q<0){h='<h2>流局 🌫️</h2><p>牌牆已摸完，莊家連莊。</p>';lastWin=dealer}
+ else{if(t!=null){hands[q].push(t);dis[from].pop()}
+  const d=calc(q,t==null),tai=d.length,base=50+20*tai;lastWin=q;
+  if(t==null){for(let i=0;i<4;i++)if(i!=q){score[i]-=base;score[q]+=base}}else{score[from]-=base;score[q]+=base}
+  shout(q,C[pl[q]][1]);
+  h=`<h2>${C[pl[q]][0]} ${t==null?'自摸':'胡牌'}！</h2><p>${t==null?'三家各付':C[pl[from]][0]+' 放槍，付'} ${base} 點</p><p><b>${tai} 台</b>${d.length?'：'+d.join('、'):'（平胡）'}</p><div class="pool">${melds[q].map(m=>`<span class="mg">${m.map(i=>T(i,24)).join('')}</span>`).join('')}${hands[q].map(i=>T(i,24)).join('')}</div>`}
+ h+=`<p>${[0,1,2,3].map(p=>`${C[pl[p]][0]}：${score[p]}`).join('<br>')}</p><div class="row"><button class="hi" onclick="nextR()">下一局</button><button onclick="menu()">回選單</button></div>`;
+ res=h;render()}
+function nextR(){if(lastWin!=dealer)dealer=(dealer+1)%4;newRound()}
+const bk=(n,v)=>`<i class="bk ${v}"></i>`.repeat(n);
+function seat(p){const c=pl[p];
+ return `<div class="seat s${p}"><div class="av ${turn==p&&!res?'tn':''}">${av(c)}${p==dealer?'<b class="dl">莊</b>':''}</div><div>${C[c][0]}<br>💰${score[p]} 🌸${fl[p].length}</div><div class="mgs">${melds[p].map(m=>`<span class="mg">${m.map(t=>T(t,16)).join('')}</span>`).join('')}</div><div class="bks ${p==2?'h':'v'}">${bk(hands[p].length,p==2?'t':'s')}</div></div>`}
+function render(){const c=pl[0],pw='clamp(14px,3.6vw,22px)';
+ const pool=p=>`<div class="pool" style="--w:${pw}">${dis[p].map(t=>T(t,0)).join('').replace(/class="tt/g,'class="tt')}</div>`;
+ $('app').innerHTML=`<div class="bar pn"><span>${SC[sc]} · 牌牆 ${wall.length}</span><span>${msg}</span><button onclick="menu()">選單</button></div>
+<div class="rim"><div class="tbl">${seat(2)}${seat(3)}<div class="cn">${pool(2)}<div class="mid">${pool(3)}<div class="info">${'東南西北'[0]}風圈<br>莊：${C[pl[dealer]][0]}</div>${pool(1)}</div>${pool(0)}</div>${seat(1)}
+<div class="seat s0"><div class="me"><div class="av ${turn==0&&!res?'tn':''}">${av(c)}${dealer==0?'<b class="dl">莊</b>':''}</div><div style="text-align:left">${C[c][0]}<br>💰${score[0]} 🌸${fl[0].length}</div><div class="mgs">${melds[0].map(m=>`<span class="mg">${m.map(t=>T(t,26)).join('')}</span>`).join('')}</div></div>
+<div class="rack hand">${hands[0].map((t,k)=>T(t,0,k)).join('')}</div></div></div></div>
+<div class="acts">${act.map((a,i)=>`<button class="hi" onclick="act[${i}][1]()">${a[0]}</button>`).join('')}</div>${res?`<div class="ov"><div class="pn">${res}</div></div>`:''}`}
+menu();
+</script></body></html>
